@@ -6,7 +6,7 @@ Since you're already here browsing the repo, why not check out the live portfoli
 
 🚀 **[View Live Portfolio →](https://tash000.github.io/portfolio/)**
 
-Built with a dynamic 2.5-minute cool-to-warm chromatic evolution, authentic GitHub repository telemetry, interactive discipline charts, and 3D floating canvas particles.
+Built as a neon "Flowstate" interface: a CSS-driven neural core, animated stack telemetry, a filterable build log, and a scroll-progress console — no WebGL, no heavy runtime effects.
 
 ---
 

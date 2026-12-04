@@ -1,119 +1,103 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { PortfolioIcon } from './icons/Icons';
 import { aboutData } from '../constants';
+import { SectionHeader, Reveal, HudCorners } from './FlowUI';
+import { PortfolioIcon } from './icons/Icons';
+import avatarImg from '../assets/avatar.png';
+
+const splitAt = aboutData.intro.indexOf('As I learned');
+const introFirst = splitAt > -1 ? aboutData.intro.slice(0, splitAt).trim() : aboutData.intro;
+const introSecond = splitAt > -1 ? aboutData.intro.slice(splitAt).trim() : '';
+
+const SPECS = [
+  { label: 'Focus', value: 'Physical AI' },
+  { label: 'Stack', value: 'ROS · C++ · Python' },
+  { label: 'Base', value: 'Remote-friendly' },
+  { label: 'Status', value: 'Building daily' },
+];
 
 const About = () => {
   return (
-    <section id="about" style={{ padding: 'clamp(28px, 3.5vh, 42px) clamp(16px, 4vw, 24px) clamp(24px, 3vh, 36px)', maxWidth: '1280px', margin: '0 auto' }}>
-      {/* Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 25 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.6 }}
-        style={{ textAlign: 'center', marginBottom: '28px' }}
-      >
-        <h2
-          style={{
-            fontSize: 'clamp(2.1rem, 4.5vw, 3.2rem)',
-            fontWeight: 800,
-            color: '#0F172A',
-            letterSpacing: '-0.02em',
-          }}
-        >
-          From Hardware To{' '}
-          <span
-            style={{
-              background: 'var(--gradient-flame)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-            }}
-          >
-            Autonomous AI
-          </span>
-        </h2>
-        <p
-          style={{
-            color: '#475569',
-            maxWidth: '750px',
-            margin: '16px auto 0',
-            fontSize: '1.05rem',
-            lineHeight: '1.7',
-          }}
-        >
-          {aboutData.intro}
-        </p>
-      </motion.div>
+    <section id="about" className="section">
+      <div className="container">
+        <SectionHeader
+          index="01"
+          label="Operator"
+          title={
+            <>
+              Inside the <em>machine</em>.
+            </>
+          }
+          lede="Hardware roots, software reach. I started with circuits and microcontrollers, then followed the signal into computer vision, autonomy, and intelligent agents."
+        />
 
-      {/* 4 Feature Pillars */}
-      <div
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          justifyContent: 'center',
-          gap: 'clamp(16px, 3vw, 24px)',
-        }}
-      >
-        {aboutData.cards.map((card, index) => (
-          <motion.div
-            key={index}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, delay: index * 0.1 }}
-            style={{
-              background: '#FFFFFF',
-              borderRadius: '24px',
-              padding: '32px 26px',
-              border: '1.5px solid var(--border-light)',
-              boxShadow: '0 8px 24px rgba(0, 0, 0, 0.04), 0 2px 6px rgba(0, 0, 0, 0.02)',
-              display: 'flex',
-              flexDirection: 'column',
-              flex: '1 1 270px',
-              maxWidth: '380px',
-              minWidth: 'min(100%, 260px)',
-              transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.transform = 'translateY(-6px)';
-              e.currentTarget.style.borderColor = 'var(--flame-500)';
-              e.currentTarget.style.boxShadow = '0 16px 36px var(--border-glow), 0 4px 12px rgba(0, 0, 0, 0.04)';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.transform = 'translateY(0)';
-              e.currentTarget.style.borderColor = 'var(--border-light)';
-              e.currentTarget.style.boxShadow = '0 8px 24px rgba(0, 0, 0, 0.04), 0 2px 6px rgba(0, 0, 0, 0.02)';
-            }}
-          >
-            <div
-              style={{
-                width: '60px',
-                height: '60px',
-                borderRadius: '18px',
-                background: 'var(--flame-50)',
-                border: '1.5px solid var(--border-light)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontSize: '1.8rem',
-                color: 'var(--flame-600)',
-                marginBottom: '20px',
-                boxShadow: '0 4px 12px var(--border-light)',
-              }}
-            >
-              <PortfolioIcon name={card.icon} />
+        <div className="about">
+          <Reveal className="about__portrait">
+            <div className="portrait">
+              <HudCorners />
+              <div className="portrait__inner">
+                <img
+                  src={avatarImg}
+                  onError={(e) => {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = '/avatar.png';
+                  }}
+                  alt="Portrait of Toushif"
+                />
+                <span className="portrait__tag">
+                  <span className="pulse-dot" />
+                  Operator / verified
+                </span>
+                <span className="portrait__coords">SYS.2026 // HUMAN</span>
+                <div className="portrait__label">
+                  <strong>Toushif</strong>
+                  <span>Robotics &amp; AI Systems Builder</span>
+                </div>
+              </div>
             </div>
+          </Reveal>
 
-            <h3 style={{ fontSize: '1.3rem', fontWeight: 800, color: '#0F172A', marginBottom: '12px' }}>
-              {card.title}
-            </h3>
+          <div className="about__body">
+            <Reveal>
+              <p className="about__lead">
+                I turn <strong>hardware into behaviour</strong> — designing the
+                mechanics, writing the firmware, training the perception, and shipping
+                the software that ties it together.
+              </p>
+              <p style={{ marginTop: 14 }}>{introFirst}</p>
+              {introSecond ? <p>{introSecond}</p> : null}
+            </Reveal>
 
-            <p style={{ color: '#475569', fontSize: '0.94rem', lineHeight: '1.65', flexGrow: 1 }}>
-              {card.description}
-            </p>
-          </motion.div>
-        ))}
+            <Reveal delay={0.08}>
+              <div className="spec-grid">
+                {SPECS.map((spec) => (
+                  <div className="spec" key={spec.label}>
+                    <span>{spec.label}</span>
+                    <b>{spec.value}</b>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.12}>
+              <div className="protocols">
+                {aboutData.cards.map((card, i) => (
+                  <article className="protocol" key={card.title}>
+                    <span className="protocol__index">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <span className="protocol__icon">
+                      <PortfolioIcon name={card.icon} size="1.05em" />
+                    </span>
+                    <div>
+                      <h3>{card.title}</h3>
+                      <p>{card.description}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </div>
       </div>
     </section>
   );

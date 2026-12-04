@@ -1,119 +1,111 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { PortfolioIcon } from './icons/Icons';
 import { aboutData } from '../constants';
+import { SectionHeader, Reveal, CornerMarks } from './ui';
+import { PortfolioIcon } from './icons/Icons';
+import avatarImg from '../assets/avatar.png';
+
+const splitAt = aboutData.intro.indexOf('As I learned');
+const introFirst = splitAt > -1 ? aboutData.intro.slice(0, splitAt).trim() : aboutData.intro;
+const introSecond = splitAt > -1 ? aboutData.intro.slice(splitAt).trim() : '';
+
+const FACTS = ['ESP32-S3', 'ROS', 'OpenCV', 'Jetson Nano', 'FastAPI', 'C++'];
 
 const About = () => {
   return (
-    <section id="about" style={{ padding: 'clamp(28px, 3.5vh, 42px) clamp(16px, 4vw, 24px) clamp(24px, 3vh, 36px)', maxWidth: '1280px', margin: '0 auto' }}>
-      {/* Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 25 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.6 }}
-        style={{ textAlign: 'center', marginBottom: '28px' }}
-      >
-        <h2
-          style={{
-            fontSize: 'clamp(2.1rem, 4.5vw, 3.2rem)',
-            fontWeight: 800,
-            color: '#0F172A',
-            letterSpacing: '-0.02em',
-          }}
-        >
-          From Hardware To{' '}
-          <span
-            style={{
-              background: 'var(--gradient-flame)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-            }}
-          >
-            Autonomous AI
-          </span>
-        </h2>
-        <p
-          style={{
-            color: '#475569',
-            maxWidth: '750px',
-            margin: '16px auto 0',
-            fontSize: '1.05rem',
-            lineHeight: '1.7',
-          }}
-        >
-          {aboutData.intro}
-        </p>
-      </motion.div>
+    <section id="about" className="section">
+      <div className="container">
+        <SectionHeader
+          index="01"
+          label="Profile"
+          title={
+            <>
+              Hardware roots,
+              <br />
+              <em>autonomous</em> future.
+            </>
+          }
+          lede="An engineer who started with a screwdriver and a breadboard, and kept going until the systems could see, reason, and move."
+        />
 
-      {/* 4 Feature Pillars */}
-      <div
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          justifyContent: 'center',
-          gap: 'clamp(16px, 3vw, 24px)',
-        }}
-      >
-        {aboutData.cards.map((card, index) => (
-          <motion.div
-            key={index}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, delay: index * 0.1 }}
-            style={{
-              background: '#FFFFFF',
-              borderRadius: '24px',
-              padding: '32px 26px',
-              border: '1.5px solid var(--border-light)',
-              boxShadow: '0 8px 24px rgba(0, 0, 0, 0.04), 0 2px 6px rgba(0, 0, 0, 0.02)',
-              display: 'flex',
-              flexDirection: 'column',
-              flex: '1 1 270px',
-              maxWidth: '380px',
-              minWidth: 'min(100%, 260px)',
-              transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.transform = 'translateY(-6px)';
-              e.currentTarget.style.borderColor = 'var(--flame-500)';
-              e.currentTarget.style.boxShadow = '0 16px 36px var(--border-glow), 0 4px 12px rgba(0, 0, 0, 0.04)';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.transform = 'translateY(0)';
-              e.currentTarget.style.borderColor = 'var(--border-light)';
-              e.currentTarget.style.boxShadow = '0 8px 24px rgba(0, 0, 0, 0.04), 0 2px 6px rgba(0, 0, 0, 0.02)';
-            }}
-          >
-            <div
-              style={{
-                width: '60px',
-                height: '60px',
-                borderRadius: '18px',
-                background: 'var(--flame-50)',
-                border: '1.5px solid var(--border-light)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontSize: '1.8rem',
-                color: 'var(--flame-600)',
-                marginBottom: '20px',
-                boxShadow: '0 4px 12px var(--border-light)',
-              }}
-            >
-              <PortfolioIcon name={card.icon} />
+        <div className="about__grid">
+          <Reveal>
+            <div className="about__portrait">
+              <CornerMarks />
+              <div className="about__portrait-frame">
+                <img
+                  src={avatarImg}
+                  onError={(e) => {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = '/avatar.png';
+                  }}
+                  alt="Portrait of Toushif"
+                />
+                <span className="about__portrait-scan">
+                  <i />
+                  Live feed / operator
+                </span>
+                <div className="about__portrait-label">
+                  <div>
+                    <strong>Toushif</strong>
+                    <span>Robotics &amp; AI Engineer</span>
+                  </div>
+                  <span>EST. 2022</span>
+                </div>
+              </div>
+              <div
+                className="mono"
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  gap: 10,
+                  padding: '11px 4px 2px',
+                  fontSize: '0.58rem',
+                  letterSpacing: '0.1em',
+                  color: 'var(--text-3)',
+                  textTransform: 'uppercase',
+                }}
+              >
+                <span>Focus // Physical AI</span>
+                <span>Mode // Build</span>
+              </div>
             </div>
+          </Reveal>
 
-            <h3 style={{ fontSize: '1.3rem', fontWeight: 800, color: '#0F172A', marginBottom: '12px' }}>
-              {card.title}
-            </h3>
+          <Reveal delay={0.1}>
+            <div className="about__body">
+              <p>{introFirst}</p>
+              {introSecond ? <p>{introSecond}</p> : null}
 
-            <p style={{ color: '#475569', fontSize: '0.94rem', lineHeight: '1.65', flexGrow: 1 }}>
-              {card.description}
-            </p>
-          </motion.div>
-        ))}
+              <div className="about__facts">
+                {FACTS.map((fact, i) => (
+                  <span className={`chip ${i < 2 ? 'chip--signal' : ''}`} key={fact}>
+                    {fact}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+        </div>
+
+        <div className="capabilities">
+          {aboutData.cards.map((card, index) => (
+            <Reveal key={card.title} delay={index * 0.06}>
+              <article className="panel panel--hover capability">
+                <CornerMarks />
+                <span className="capability__index">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span className="capability__icon">
+                  <PortfolioIcon name={card.icon} size="1.1em" />
+                </span>
+                <div className="capability__body">
+                  <h3>{card.title}</h3>
+                  <p>{card.description}</p>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );
